@@ -1,0 +1,18 @@
+/* color palette */
+$color_background: #e5e3e2;
+
+html,
+body {
+  /* Make both html and body grid containers. This helps centering content later with grid alignment utilities. */
+  display: grid;
+}
+
+html {
+  /* Ensures the root element has full height, so centering works reliably. */
+  height: 100%;
+}
+
+body {
+  /* Sets background color for the entire page */
+  background: $color_background;
+}

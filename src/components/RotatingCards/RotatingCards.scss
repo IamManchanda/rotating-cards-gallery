@@ -1,0 +1,79 @@
+/* color palette */
+$color_light: #fff;
+$color_dark: #000;
+
+.wrapper,
+.container {
+  /* Grid containers for 3D rotating cards. This is used mainly so that `.container` can be centered with `place-self: center; */
+  display: grid;
+}
+
+.wrapper {
+  /* Hides parts of the rotating cards that go outside the wrapper bounds. */
+  overflow: hidden;
+
+  /* Enables 3D depth: elements with translateZ() will appear closer or farther away based on the Z value. Smaller perspective values create a stronger 3D effect. */
+  perspective: 35rem;
+  -webkit-perspective: 35rem;
+
+  /* Creates a gradient mask to fade the edges of the wrapper, enhancing the 3D effect. Middle part (20% to 80%) is fully visible, edges fade out. */
+  mask: linear-gradient(90deg, $color_dark, $color_light 20% 80%, $color_dark);
+  -webkit-mask: linear-gradient(90deg, $color_dark, $color_light 20% 80%, $color_dark);
+}
+
+.container {
+  /* Centers the container within the wrapper. */
+  place-self: center;
+
+  /* Enables 3D transformations for child elements, preserving their 3D position. */
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+
+  /* Continuously rotates the container around the Y-axis, creating a spinning effect for the cards. */
+  animation: ry 32s linear infinite;
+}
+
+@keyframes ry {
+  to {
+    /* Rotates the container 360 degrees around the Y-axis over the duration of the animation. */
+    rotate: y 360deg;
+    transform: rotateY(360deg); // fallback for rotate property
+    -webkit-transform: rotateY(360deg);
+  }
+}
+
+.card {
+  /* CSS variables for card dimensions and rotation calculations. if --n = 12, each card is rotated by 30 degrees (360/12). */
+  --base_angle: 360deg/var(--n);
+
+  /* Positions each card in the same grid cell, stacking them on top of each other. */
+  grid-area: 1/1;
+
+  /* Sets the width of each card. */
+  width: var(--card-width);
+
+  /* Maintains a 7:10 aspect ratio for the cards. */
+  aspect-ratio: 7/10;
+
+  /* Ensures the image covers the entire card area without distortion. */
+  object-fit: cover;
+
+  /* Rounds the corners of the cards for a smoother appearance. */
+  border-radius: 1.5rem;
+
+  /* Hides the back face of the cards when they are rotated away from the viewer. */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  /* Positions each card in a circular arrangement around the Y-axis, spaced evenly based on the total number of cards. Each card is also translated outward along the Z-axis to form a ring. */
+  transform: rotatey(calc(var(--i)*var(--base_angle))) translatez(calc(-1*(.5*var(--card-width) + .5rem)/tan(.5*var(--base_angle))));
+  -webkit-transform: rotatey(calc(var(--i)*var(--base_angle))) translatez(calc(-1*(.5*var(--card-width) + .5rem)/tan(.5*var(--base_angle))));
+}
+
+/* fallback for browsers without aspect-ratio support */
+@supports not (aspect-ratio: 1) {
+  .card {
+    /* Sets the height of the card based on a 7:10 aspect ratio. */
+    height: calc(var(--card-width) * 10 / 7);
+  }
+}
