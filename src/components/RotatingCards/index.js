@@ -5,8 +5,11 @@ const cardWidth = 280;
 
 export default function RotatingCards() {
   return (
-    <div className="wrapper" style={{ "--card-width": `${cardWidth}px` }}>
-      <div className="container" style={{ "--n": `${images.length}` }}>
+    <div className="wrapper">
+      <div
+        className="container"
+        style={{ "--n": `${images.length}`, "--card-width": `${cardWidth}px` }}
+      >
         {images.map((item, i) => {
           const src = `${baseUrlsMap[item.type]}${item.id}?w=${cardWidth}`;
           const alt = `Rotating card ${i + 1}`;
